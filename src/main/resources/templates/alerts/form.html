@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>告警管理</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell(${pageTitle}, ${activeMenu}, ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Alert Form</div>
+            <h2 th:text="${pageTitle}">告警信息维护</h2>
+            <p>这一页用于管理告警等级、类型、来源和处理状态，适合讲解系统的安全监控与闭环能力。</p>
+        </div>
+
+        <div class="form-shell">
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>填写告警信息</h2>
+                    <p>建议用统一的等级和处理状态控制，页面会更规范、更像真实系统。</p>
+                </div>
+                <form th:object="${alert}" method="post">
+                    <div class="form-grid">
+                        <div><label>告警编码</label><input class="input" type="text" th:field="*{alertCode}"/><div class="error-text" th:if="${#fields.hasErrors('alertCode')}" th:errors="*{alertCode}"></div></div>
+                        <div>
+                            <label>告警等级</label>
+                            <select th:field="*{alertLevel}">
+                                <option value="">请选择</option>
+                                <option value="高">高</option>
+                                <option value="中">中</option>
+                                <option value="低">低</option>
+                            </select>
+                            <div class="error-text" th:if="${#fields.hasErrors('alertLevel')}" th:errors="*{alertLevel}"></div>
+                        </div>
+                        <div><label>告警类型</label><input class="input" type="text" th:field="*{alertType}" placeholder="如：过温告警"/><div class="error-text" th:if="${#fields.hasErrors('alertType')}" th:errors="*{alertType}"></div></div>
+                        <div><label>来源编码</label><input class="input" type="text" th:field="*{sourceCode}" placeholder="如：PACK-B-07"/><div class="error-text" th:if="${#fields.hasErrors('sourceCode')}" th:errors="*{sourceCode}"></div></div>
+                        <div>
+                            <label>处理状态</label>
+                            <select th:field="*{handled}">
+                                <option th:value="false">未处理</option>
+                                <option th:value="true">已处理</option>
+                            </select>
+                        </div>
+                        <div><label>处理人</label><input class="input" type="text" th:field="*{handleBy}" placeholder="如：admin / 张工"/><div class="error-text" th:if="${#fields.hasErrors('handleBy')}" th:errors="*{handleBy}"></div></div>
+                        <div><label>处理时间</label><input class="input" type="datetime-local" th:field="*{handleTime}"/><div class="error-text" th:if="${#fields.hasErrors('handleTime')}" th:errors="*{handleTime}"></div></div>
+                        <div><label>告警时间</label><input class="input" type="datetime-local" th:field="*{alertTime}"/><div class="error-text" th:if="${#fields.hasErrors('alertTime')}" th:errors="*{alertTime}"></div></div>
+                        <div class="full"><label>告警描述</label><textarea class="input" rows="4" th:field="*{description}" placeholder="填写告警详情与建议处理动作"></textarea></div>
+                    </div>
+                    <div class="toolbar" style="margin-top: 20px;">
+                        <div class="toolbar-left">
+                            <button class="btn btn-primary" type="submit">保存信息</button>
+                            <a class="btn btn-ghost" th:href="@{/alerts}">返回列表</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>页面展示建议</h2>
+                    <p>适合用来说明系统有“告警发现—处理—关闭”的流程。</p>
+                </div>
+                <ul class="aside-list">
+                    <li><strong>分级展示</strong><span>用高、中、低三级体现安全风险程度，汇报时更直观。</span></li>
+                    <li><strong>状态闭环</strong><span>通过已处理 / 未处理体现流程闭环，而不是简单展示数据。</span></li>
+                    <li><strong>扩展空间</strong><span>后续可接入短信通知、邮件推送、自动工单派发等功能。</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

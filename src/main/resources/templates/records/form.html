@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>充放电记录</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell(${pageTitle}, ${activeMenu}, ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Operation Record Form</div>
+            <h2 th:text="${pageTitle}">充放电记录维护</h2>
+            <p>这页适合和你的实验设计结合讲解，可以强调系统支持过程数据留痕、实验追溯与维护记录管理。</p>
+        </div>
+
+        <div class="form-shell">
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>填写记录信息</h2>
+                    <p>可用于录入充电、放电的时间、参数、能量和操作人信息。</p>
+                </div>
+                <form th:object="${record}" method="post">
+                    <div class="form-grid">
+                        <div><label>记录编号</label><input class="input" type="text" th:field="*{recordNo}"/><div class="error-text" th:if="${#fields.hasErrors('recordNo')}" th:errors="*{recordNo}"></div></div>
+                        <div><label>电池编码</label><input class="input" type="text" th:field="*{batteryCode}"/><div class="error-text" th:if="${#fields.hasErrors('batteryCode')}" th:errors="*{batteryCode}"></div></div>
+                        <div>
+                            <label>操作类型</label>
+                            <select th:field="*{operationType}">
+                                <option value="">请选择</option>
+                                <option value="充电">充电</option>
+                                <option value="放电">放电</option>
+                            </select>
+                            <div class="error-text" th:if="${#fields.hasErrors('operationType')}" th:errors="*{operationType}"></div>
+                        </div>
+                        <div><label>开始时间</label><input class="input" type="datetime-local" th:field="*{startTime}"/><div class="error-text" th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></div></div>
+                        <div><label>结束时间</label><input class="input" type="datetime-local" th:field="*{endTime}"/><div class="error-text" th:if="${#fields.hasErrors('endTime')}" th:errors="*{endTime}"></div></div>
+                        <div><label>平均电流(A)</label><input class="input" type="number" step="0.01" th:field="*{avgCurrent}"/><div class="error-text" th:if="${#fields.hasErrors('avgCurrent')}" th:errors="*{avgCurrent}"></div></div>
+                        <div><label>最大电压(V)</label><input class="input" type="number" step="0.01" th:field="*{maxVoltage}"/><div class="error-text" th:if="${#fields.hasErrors('maxVoltage')}" th:errors="*{maxVoltage}"></div></div>
+                        <div><label>最小电压(V)</label><input class="input" type="number" step="0.01" th:field="*{minVoltage}"/><div class="error-text" th:if="${#fields.hasErrors('minVoltage')}" th:errors="*{minVoltage}"></div></div>
+                        <div><label>能量(kWh)</label><input class="input" type="number" step="0.01" th:field="*{energyKwh}"/><div class="error-text" th:if="${#fields.hasErrors('energyKwh')}" th:errors="*{energyKwh}"></div></div>
+                        <div><label>操作人</label><input class="input" type="text" th:field="*{operatorName}"/><div class="error-text" th:if="${#fields.hasErrors('operatorName')}" th:errors="*{operatorName}"></div></div>
+                        <div class="full"><label>备注</label><textarea class="input" rows="4" th:field="*{remark}" placeholder="如：参数辨识实验 / 维护充电"></textarea></div>
+                    </div>
+                    <div class="toolbar" style="margin-top: 20px;">
+                        <div class="toolbar-left">
+                            <button class="btn btn-primary" type="submit">保存信息</button>
+                            <a class="btn btn-ghost" th:href="@{/records}">返回列表</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>页面展示建议</h2>
+                    <p>这块很适合与你的动力电池实验内容结合起来讲。</p>
+                </div>
+                <ul class="aside-list">
+                    <li><strong>实验记录</strong><span>可说明系统能保存充放电过程与实验操作信息。</span></li>
+                    <li><strong>参数追溯</strong><span>可展示最大电压、最小电压、平均电流与能量等过程参数。</span></li>
+                    <li><strong>后续扩展</strong><span>可接入曲线图、导出报表、异常点分析等功能。</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>充放电记录</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+    <script th:src="@{/js/bms.js}"></script>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell('充放电记录', ${activeMenu}, ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Charge / Discharge Records</div>
+            <h2>充放电记录管理</h2>
+            <p>保留实验过程和运维过程中的充电、放电记录，适合与电池辨识实验、维护流程和数据留痕结合展示。</p>
+            <div class="hero-meta">
+                <div class="hero-stat"><strong th:text="${#lists.size(items)}">0</strong><span>过程记录数</span></div>
+                <div class="hero-stat"><strong>kWh</strong><span>可展示能量与过程参数</span></div>
+            </div>
+        </div>
+
+        <div class="card table-card">
+            <div class="section-header">
+                <div>
+                    <h3 class="section-title">记录列表</h3>
+                    <div class="section-subtitle">你可以把这里讲成“实验记录 + 运维记录统一管理”。</div>
+                </div>
+                <div class="section-actions">
+                    <a class="btn btn-primary" th:href="@{/records/create}">新增记录</a>
+                </div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom: 16px;">
+                <div class="toolbar-left">
+                    <span class="chip chip-light">支持实验数据留痕</span>
+                    <span class="chip chip-light">适合后续挂算法结果</span>
+                </div>
+                <form class="search-form toolbar-right" method="get">
+                    <div class="search-box">
+                        <input class="input" type="text" name="keyword" th:value="${keyword}" placeholder="输入记录编号 / 电池编码 / 类型"/>
+                    </div>
+                    <button class="btn" type="submit">查询</button>
+                    <a class="btn btn-ghost" th:href="@{/records}">重置</a>
+                </form>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>记录编号</th>
+                        <th>电池编码</th>
+                        <th>类型</th>
+                        <th>平均电流(A)</th>
+                        <th>最大电压(V)</th>
+                        <th>最小电压(V)</th>
+                        <th>能量(kWh)</th>
+                        <th style="width: 180px;">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${items}">
+                        <td class="code" th:text="${item.recordNo}"></td>
+                        <td th:text="${item.batteryCode}"></td>
+                        <td><span class="badge" th:classappend="${item.operationType == '充电'} ? ' badge-green' : ' badge-blue'" th:text="${item.operationType}">充电</span></td>
+                        <td th:text="${item.avgCurrent}"></td>
+                        <td th:text="${item.maxVoltage}"></td>
+                        <td th:text="${item.minVoltage}"></td>
+                        <td th:text="${item.energyKwh}"></td>
+                        <td>
+                            <div class="actions-inline">
+                                <a class="btn" th:href="@{/records/edit/{id}(id=${item.id})}">编辑</a>
+                                <form th:id="'delete-form-' + ${item.id}" th:action="@{/records/delete/{id}(id=${item.id})}" method="post" style="display:inline;">
+                                    <button class="btn btn-danger" type="button" th:onclick="|confirmDelete('delete-form-${item.id}')|">删除</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(items)}">
+                        <td colspan="99"><div class="empty-state">暂无充放电记录。</div></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

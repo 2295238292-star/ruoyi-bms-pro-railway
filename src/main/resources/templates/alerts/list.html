@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>告警管理</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+    <script th:src="@{/js/bms.js}"></script>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell('告警管理', ${activeMenu}, ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Alert Center</div>
+            <h2>告警闭环管理</h2>
+            <p>用于展示告警编码、等级、类型、来源以及处理状态，适合强调系统的运行安全感知与管理闭环能力。</p>
+            <div class="hero-meta">
+                <div class="hero-stat"><strong th:text="${#lists.size(items)}">0</strong><span>当前告警记录</span></div>
+                <div class="hero-stat"><strong>闭环</strong><span>支持已处理 / 未处理追踪</span></div>
+            </div>
+        </div>
+
+        <div class="card table-card">
+            <div class="section-header">
+                <div>
+                    <h3 class="section-title">告警列表</h3>
+                    <div class="section-subtitle">可以通过分级颜色快速体现告警严重程度，页面展示效果会更专业。</div>
+                </div>
+                <div class="section-actions">
+                    <a class="btn btn-primary" th:href="@{/alerts/create}">新增告警</a>
+                </div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom: 16px;">
+                <div class="toolbar-left">
+                    <span class="chip chip-light">高 / 中 / 低分级</span>
+                    <span class="chip chip-light">支持处理状态闭环</span>
+                </div>
+                <form class="search-form toolbar-right" method="get">
+                    <div class="search-box">
+                        <input class="input" type="text" name="keyword" th:value="${keyword}" placeholder="输入告警编码 / 类型 / 来源"/>
+                    </div>
+                    <button class="btn" type="submit">查询</button>
+                    <a class="btn btn-ghost" th:href="@{/alerts}">重置</a>
+                </form>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>告警编码</th>
+                        <th>等级</th>
+                        <th>类型</th>
+                        <th>来源</th>
+                        <th>处理状态</th>
+                        <th>告警时间</th>
+                        <th style="width: 180px;">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${items}">
+                        <td class="code" th:text="${item.alertCode}"></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${item.alertLevel == '高'} ? ' badge-red' : (${item.alertLevel == '中'} ? ' badge-yellow' : ' badge-blue')"
+                                  th:text="${item.alertLevel}">高</span>
+                        </td>
+                        <td th:text="${item.alertType}"></td>
+                        <td th:text="${item.sourceCode}"></td>
+                        <td>
+                            <span class="badge" th:classappend="${item.handled} ? ' badge-green' : ' badge-gray'" th:text="${item.handled} ? '已处理' : '未处理'">已处理</span>
+                        </td>
+                        <td th:text="${item.alertTime}"></td>
+                        <td>
+                            <div class="actions-inline">
+                                <a class="btn" th:href="@{/alerts/edit/{id}(id=${item.id})}">编辑</a>
+                                <form th:id="'delete-form-' + ${item.id}" th:action="@{/alerts/delete/{id}(id=${item.id})}" method="post" style="display:inline;">
+                                    <button class="btn btn-danger" type="button" th:onclick="|confirmDelete('delete-form-${item.id}')|">删除</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(items)}">
+                        <td colspan="99"><div class="empty-state">暂无告警数据。</div></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

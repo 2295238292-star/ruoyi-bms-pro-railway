@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>电池实时监测中心</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+    <script th:src="@{/js/bms.js}"></script>
+</head>
+<body class="screen-page-body">
+<section class="screen-v2 screen-aether screen-quantum">
+    <div class="screen-v2-bg"></div>
+    <div class="screen-v2-noise"></div>
+    <header class="screen-v2-topbar">
+        <div class="topbar-block left">
+            <div class="topbar-line"></div>
+            <div>
+                <h1>电池实时监测中心</h1>
+            </div>
+        </div>
+        <div class="topbar-center">
+            <div class="screen-title-pill">8 组电池在线监测 · 可切换查看</div>
+        </div>
+        <div class="topbar-block right">
+            <div class="clock-card"><span>当前时间</span><strong id="screenClock">--:--:--</strong></div>
+        </div>
+    </header>
+
+    <div class="screen-tabs" id="batterySwitcher"></div>
+
+    <div class="screen-v2-grid">
+        <div class="screen-column left-col">
+            <article class="hud-card metric-stack-card quantum-panel interactive-hud">
+                <div class="hud-head"><span class="hud-kicker">在线概况</span><strong id="screenBatteryName">BAT-01</strong></div>
+                <div class="metric-stack metric-stack-quantum">
+                    <div class="metric-stack-item"><span>SOC</span><strong id="statSoc">92.4%</strong><em id="socTrend">+0.4%</em></div>
+                    <div class="metric-stack-item"><span>SOH</span><strong id="statSoh">97.6%</strong><em id="sohTrend">稳定</em></div>
+                    <div class="metric-stack-item"><span>电流</span><strong id="statCurrent">8.5A</strong><em id="loadTrend">轻载</em></div>
+                </div>
+            </article>
+
+            <article class="hud-card rank-card quantum-panel interactive-hud">
+                <div class="hud-head compact"><span class="hud-kicker">电芯状态排行</span><strong>单体电压</strong></div>
+                <div class="rank-list" id="voltageRankList"></div>
+            </article>
+
+            <article class="hud-card bars-card quantum-panel interactive-hud">
+                <div class="hud-head compact"><span class="hud-kicker">单体监测</span><strong>16 路电压分布</strong></div>
+                <div class="cell-bar-wall" id="cellBars"></div>
+            </article>
+        </div>
+
+        <div class="screen-column center-col">
+            <article class="hud-card hero-hud-card hero-hud-card-aether hero-hud-card-quantum quantum-panel interactive-hud">
+                <div class="hero-hud-frame"></div>
+                <div class="hero-hud-grid"></div>
+                <div class="hero-tech-corners"><span></span><span></span><span></span><span></span></div>
+                <div class="hero-hud-top">
+                    <div>
+                        <span class="hud-kicker">当前监测对象</span>
+                        <h2 id="heroBatteryName">BAT-01</h2>
+                    </div>
+                    <div class="status-chip" id="screenStatePill">在线稳定</div>
+                </div>
+
+                <div class="hero-core-layout hero-core-layout-quantum">
+                    <div class="hero-side-metrics left">
+                        <div class="mini-hud-box interactive-chip"><label>单体电压</label><strong id="planetVolt">3.712V</strong></div>
+                        <div class="mini-hud-box interactive-chip"><label>最高温度</label><strong id="statTempMax">31.2℃</strong></div>
+                        <div class="mini-hud-box interactive-chip"><label>最低温度</label><strong id="statTempMin">27.8℃</strong></div>
+                    </div>
+
+                    <div class="hero-core" id="core-visual">
+                        <div class="view-mode-strip compact-strip">
+                            <span class="view-mode-chip active">电池包</span>
+                            <span class="view-mode-chip">热管理</span>
+                        </div>
+                        <div class="hero-visual-stage hero-visual-stage-quantum">
+                            <div class="hero-lattice"></div>
+                            <div class="hero-scan-rings"></div>
+                            <div class="battery-3d-scene battery-3d-scene-quantum">
+                                <div class="battery-floor"></div>
+                                <div class="battery-pack-3d pack-back-small pack-back-left">
+                                    <div class="pack-top"></div>
+                                    <div class="pack-side"></div>
+                                    <div class="pack-front"><div class="pack-grid"></div><div class="pack-energy-cells"><span></span><span></span><span></span><span></span></div></div>
+                                    <div class="pack-cap"></div><div class="pack-cap-secondary"></div>
+                                </div>
+                                <div class="battery-pack-3d pack-back-small pack-back-right">
+                                    <div class="pack-top"></div>
+                                    <div class="pack-side"></div>
+                                    <div class="pack-front"><div class="pack-grid"></div><div class="pack-energy-cells"><span></span><span></span><span></span><span></span></div></div>
+                                    <div class="pack-cap"></div><div class="pack-cap-secondary"></div>
+                                </div>
+                                <div class="battery-pack-3d battery-pack-main-quantum">
+                                    <div class="pack-top"></div>
+                                    <div class="pack-side"></div>
+                                    <div class="pack-front">
+                                        <div class="pack-grid"></div>
+                                        <div class="pack-circuit"></div>
+                                        <div class="pack-ribs"></div>
+                                        <div class="pack-energy-cells"><span></span><span></span><span></span><span></span></div>
+                                        <div class="pack-holo-bars"><i></i><i></i><i></i></div>
+                                        
+                                    </div>
+                                    <div class="pack-cap"></div><div class="pack-cap-secondary"></div>
+                                </div>
+                                <div class="battery-halo halo-a"></div>
+                                <div class="battery-halo halo-b"></div>
+                                <div class="battery-halo halo-c"></div>
+                                
+                            </div>
+                            <div class="orbital-wrap orbital-wrap-quantum">
+                                <div class="orb-grid"></div>
+                                <div class="orb-ticks"></div>
+                                <div class="orb-ring orb-ring-a"></div>
+                                <div class="orb-ring orb-ring-b"></div>
+                                <div class="orb-ring orb-ring-c"></div>
+                                <div class="orb-core interactive-orb"><span>SOC</span><strong id="planetSoc">92.4%</strong></div>
+                                <div class="orb-tag orb-tag-a interactive-float"><span>热控</span><strong id="tagThermal">稳定</strong></div>
+                                <div class="orb-tag orb-tag-b interactive-float"><span>SOH</span><strong id="planetSoh">97.6%</strong></div>
+                                <div class="orb-tag orb-tag-c interactive-float"><span>均衡度</span><strong id="ringBalanceText">88%</strong></div>
+                                <div class="orb-tag orb-tag-d interactive-float"><span>压差</span><strong id="orbDeltaV">18mV</strong></div>
+                                <div class="orb-tag orb-tag-e interactive-float"><span>温度</span><strong id="planetTemp">29.4℃</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-side-metrics right">
+                        <div class="mini-hud-box accent interactive-chip"><label>健康等级</label><strong id="healthGradeText">A</strong></div>
+                        <div class="mini-hud-box interactive-chip"><label>剩余容量</label><strong id="kvRemain">46.8Ah</strong></div>
+                        <div class="mini-hud-box interactive-chip"><label>循环次数</label><strong id="kvCycle">186</strong></div>
+                    </div>
+                </div>
+
+                <div class="hero-bottom-grid hero-bottom-grid-quantum">
+                    <div class="hero-bottom-item interactive-chip"><label>电池簇</label><strong id="kvCluster">CLUSTER-01</strong></div>
+                    <div class="hero-bottom-item interactive-chip"><label>电池包</label><strong id="kvSite">PACK-A01</strong></div>
+                    <div class="hero-bottom-item interactive-chip"><label>总压</label><strong id="detailPackVoltage">51.8V</strong></div>
+                    <div class="hero-bottom-item interactive-chip"><label>总流</label><strong id="detailPackCurrent">8.5A</strong></div>
+                    <div class="hero-bottom-item interactive-chip"><label>压差</label><strong id="detailDeltaV">18mV</strong></div>
+                    <div class="hero-bottom-item interactive-chip"><label>温差</label><strong id="detailDeltaT">2.4℃</strong></div>
+                </div>
+            </article>
+
+            <div class="center-bottom-grid center-bottom-grid-quantum">
+                <article class="hud-card trend-card wide quantum-panel" id="trend-panel">
+                    <div class="hud-head compact"><span class="hud-kicker">运行趋势</span><strong>电压 / 温度</strong></div>
+                    <div class="trend-panel trend-panel-quantum">
+                        <div class="trend-stat-strip">
+                            <div class="trend-stat-badge"><label>峰值电压</label><strong>3.726V</strong></div>
+                            <div class="trend-stat-badge"><label>峰值温度</label><strong>31.8℃</strong></div>
+                            <div class="trend-stat-badge"><label>波动等级</label><strong>轻波动</strong></div>
+                        </div>
+                        <div class="trend-grid-layer"></div>
+                        <div class="trend-axis-labels y left" id="trendLeftAxis"><span>3.74V</span><span>3.71V</span><span>3.68V</span><span>3.65V</span></div>
+                        <div class="trend-axis-labels y right" id="trendRightAxis"><span>32℃</span><span>31℃</span><span>30℃</span><span>29℃</span></div>
+                        <div class="trend-axis-labels x" id="trendXAxis"><span>T1</span><span>T3</span><span>T5</span><span>T7</span><span>T9</span><span>T11</span><span>T13</span></div>
+                        <svg viewBox="0 0 720 240" class="trend-svg">
+                            <defs>
+                                <linearGradient id="lineGlow1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#57efff" stop-opacity="1"/><stop offset="100%" stop-color="#57efff" stop-opacity="0.14"/></linearGradient>
+                                <linearGradient id="lineGlow2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#7a72ff" stop-opacity="1"/><stop offset="100%" stop-color="#7a72ff" stop-opacity="0.14"/></linearGradient>
+                                <linearGradient id="areaGlow1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#57efff" stop-opacity="0.38"/><stop offset="100%" stop-color="#57efff" stop-opacity="0.02"/></linearGradient>
+                                <linearGradient id="areaGlow2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#7a72ff" stop-opacity="0.26"/><stop offset="100%" stop-color="#7a72ff" stop-opacity="0.02"/></linearGradient>
+                            </defs>
+                            <path id="voltageArea" fill="url(#areaGlow1)" d=""></path>
+                            <path id="temperatureArea" fill="url(#areaGlow2)" d=""></path>
+                            <polyline id="voltageLine" fill="none" stroke="url(#lineGlow1)" stroke-width="4" points=""></polyline>
+                            <polyline id="temperatureLine" fill="none" stroke="url(#lineGlow2)" stroke-width="4" points=""></polyline>
+                            <g id="voltageDots" class="trend-point-group"></g>
+                            <g id="temperatureDots" class="trend-point-group"></g>
+                        </svg>
+                        <div class="trend-legend"><span><i class="legend-dot blue"></i>电压</span><span><i class="legend-dot purple"></i>温度</span></div>
+                    </div>
+                </article>
+                <article class="hud-card bottom-dual-card quantum-panel">
+                    <div class="hud-head compact"><span class="hud-kicker">系统状态</span><strong>关键状态</strong></div>
+                    <div class="status-grid-v2 status-grid-v2-quantum">
+                        <div class="status-box"><label>绝缘状态</label><strong id="detailInsulation">正常</strong></div>
+                        <div class="status-box"><label>继电器状态</label><strong id="detailRelay">闭合</strong></div>
+                        <div class="status-box"><label>均衡状态</label><strong id="detailBalance">开启 6 路</strong></div>
+                        <div class="status-box"><label>更新时间</label><strong id="detailTime">--:--:--</strong></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="screen-column right-col">
+            <article class="hud-card ring-panel-card quantum-panel interactive-hud">
+                <div class="hud-head compact"><span class="hud-kicker">健康画像</span><strong>核心占比</strong></div>
+                <div class="ring-panel-grid ring-panel-grid-quantum">
+                    <div class="ring-tech-card interactive-chip"><div class="ring-v2 ring-cyan" id="ringSoc"><span>92%</span><label>SOC</label></div><div class="ring-tech-meta"><strong>荷电状态</strong><span>剩余电量占比</span><div class="ring-detail-row"><i style="width:92%"></i><em>放电裕量充足</em></div></div></div>
+                    <div class="ring-tech-card interactive-chip"><div class="ring-v2 ring-green" id="ringSoh"><span>97%</span><label>SOH</label></div><div class="ring-tech-meta"><strong>健康状态</strong><span>容量衰减水平</span><div class="ring-detail-row"><i style="width:97%"></i><em>寿命曲线优良</em></div></div></div>
+                    <div class="ring-tech-card interactive-chip"><div class="ring-v2 ring-blue" id="ringBalance"><span>88%</span><label>均衡度</label></div><div class="ring-tech-meta"><strong>均衡状态</strong><span>电芯一致性</span><div class="ring-detail-row"><i style="width:88%"></i><em>一致性持续修正</em></div></div></div>
+                    <div class="ring-tech-card interactive-chip"><div class="ring-v2 ring-purple" id="ringHealth"><span>A</span><label>等级</label></div><div class="ring-tech-meta"><strong>健康评级</strong><span>综合状态等级</span><div class="ring-detail-row"><i style="width:84%"></i><em>综合评估稳定</em></div></div></div>
+                </div>
+            </article>
+
+            <article class="hud-card power-card quantum-panel interactive-hud">
+                <div class="hud-head compact"><span class="hud-kicker">功率波动</span><strong>12 时段负载</strong></div>
+                <div class="power-bars-v2" id="powerBars"></div>
+            </article>
+
+            <article class="hud-card radar-card quantum-panel interactive-hud" id="radar-panel">
+                <div class="hud-head compact"><span class="hud-kicker">综合评估</span><strong>六维雷达</strong></div>
+                <div class="radar-wrap radar-wrap-quantum">
+                    <div class="radar-grid"></div>
+                    <div class="radar-shape" id="radarShape"></div>
+                    <div class="radar-core-pulse"></div>
+                    <div class="radar-node n1">容量</div><div class="radar-node n2">温控</div><div class="radar-node n3">绝缘</div><div class="radar-node n4">均衡</div><div class="radar-node n5">压差</div><div class="radar-node n6">寿命</div>
+                </div>
+            </article>
+
+            <article class="hud-card alarm-card-v2 quantum-panel interactive-hud">
+                <div class="hud-head compact"><span class="hud-kicker">实时告警</span><strong>状态提示</strong></div>
+                <div class="alarm-banner-v2" id="alarmBanner">当前无高等级异常</div>
+                <div class="event-feed" id="eventFeed"></div>
+            </article>
+        </div>
+    </div>
+
+    <div class="screen-page-actions">
+        <a class="screen-link-btn" th:href="@{/}">返回平台</a>
+        <button class="screen-link-btn primary" type="button" onclick="refreshScreenNow()">刷新数据</button>
+        <button class="screen-link-btn" type="button" onclick="toggleScreenAuto()">自动轮播</button>
+    </div>
+</section>
+<script>document.addEventListener('DOMContentLoaded', initBatteryScreen);</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>电池台账</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell(${pageTitle}, ${activeMenu}, ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Battery Asset Form</div>
+            <h2 th:text="${pageTitle}">电池台账维护</h2>
+            <p>建议把这里展示成“数据录入页面”，老师会更容易理解这是一个完整系统而不是单页截图。</p>
+        </div>
+
+        <div class="form-shell">
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>填写电池档案信息</h2>
+                    <p>包含编码、型号、厂家、化学体系、容量、电压、循环次数与健康状态等字段。</p>
+                </div>
+                <form th:object="${battery}" method="post">
+                    <div class="form-grid">
+                        <div>
+                            <label>电池编码</label>
+                            <input class="input" type="text" th:field="*{batteryCode}" placeholder="如 BAT-2026-001"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('batteryCode')}" th:errors="*{batteryCode}"></div>
+                        </div>
+                        <div>
+                            <label>型号</label>
+                            <input class="input" type="text" th:field="*{model}" placeholder="如 LF280K"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></div>
+                        </div>
+                        <div>
+                            <label>厂家</label>
+                            <input class="input" type="text" th:field="*{manufacturer}" placeholder="如 亿纬锂能"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('manufacturer')}" th:errors="*{manufacturer}"></div>
+                        </div>
+                        <div>
+                            <label>化学体系</label>
+                            <select th:field="*{chemistryType}">
+                                <option value="">请选择</option>
+                                <option value="磷酸铁锂">磷酸铁锂</option>
+                                <option value="三元锂">三元锂</option>
+                                <option value="钛酸锂">钛酸锂</option>
+                            </select>
+                            <div class="error-text" th:if="${#fields.hasErrors('chemistryType')}" th:errors="*{chemistryType}"></div>
+                        </div>
+                        <div>
+                            <label>额定容量(Ah)</label>
+                            <input class="input" type="number" step="0.01" th:field="*{ratedCapacity}"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('ratedCapacity')}" th:errors="*{ratedCapacity}"></div>
+                        </div>
+                        <div>
+                            <label>标称电压(V)</label>
+                            <input class="input" type="number" step="0.01" th:field="*{nominalVoltage}"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('nominalVoltage')}" th:errors="*{nominalVoltage}"></div>
+                        </div>
+                        <div>
+                            <label>循环次数</label>
+                            <input class="input" type="number" th:field="*{cycleCount}"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('cycleCount')}" th:errors="*{cycleCount}"></div>
+                        </div>
+                        <div>
+                            <label>SOC(%)</label>
+                            <input class="input" type="number" step="0.01" th:field="*{soc}"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('soc')}" th:errors="*{soc}"></div>
+                        </div>
+                        <div>
+                            <label>SOH(%)</label>
+                            <input class="input" type="number" step="0.01" th:field="*{soh}"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('soh')}" th:errors="*{soh}"></div>
+                        </div>
+                        <div>
+                            <label>状态</label>
+                            <select th:field="*{status}">
+                                <option value="">请选择</option>
+                                <option value="在役">在役</option>
+                                <option value="检修">检修</option>
+                                <option value="备用">备用</option>
+                            </select>
+                            <div class="error-text" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+                        </div>
+                        <div>
+                            <label>安装日期</label>
+                            <input class="input" type="date" th:field="*{installDate}"/>
+                            <div class="error-text" th:if="${#fields.hasErrors('installDate')}" th:errors="*{installDate}"></div>
+                        </div>
+                        <div class="full">
+                            <label>备注</label>
+                            <textarea class="input" rows="4" th:field="*{remark}" placeholder="如：所属项目、实验用途、维护说明等"></textarea>
+                        </div>
+                    </div>
+                    <div class="toolbar" style="margin-top: 20px;">
+                        <div class="toolbar-left">
+                            <button class="btn btn-primary" type="submit">保存信息</button>
+                            <a class="btn btn-ghost" th:href="@{/batteries}">返回列表</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>页面展示建议</h2>
+                    <p>维护电池档案、关键参数与生命周期信息。</p>
+                </div>
+                <ul class="aside-list">
+                    <li><strong>讲解角度一：资产档案</strong><span>说明系统可以统一管理单体电池的身份信息、参数信息和使用状态。</span></li>
+                    <li><strong>讲解角度二：状态信息</strong><span>结合 SOC、SOH、循环次数，说明页面已经具备接算法结果的展示能力。</span></li>
+                    <li><strong>讲解角度三：工程扩展</strong><span>后续可增加二维码、批量导入导出、状态曲线、历史追踪等功能。</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>运维工单</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell(${pageTitle}, ${activeMenu}, ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Work Order Form</div>
+            <h2 th:text="${pageTitle}">运维工单维护</h2>
+            <p>通过工单页面展示任务分派、执行状态和责任人信息，能够增强整个系统的“管理闭环”感觉。</p>
+        </div>
+
+        <div class="form-shell">
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>填写工单信息</h2>
+                    <p>建议将优先级和状态做成标准化选项，页面会更像成熟系统。</p>
+                </div>
+                <form th:object="${workorder}" method="post">
+                    <div class="form-grid">
+                        <div><label>工单编号</label><input class="input" type="text" th:field="*{workOrderNo}"/><div class="error-text" th:if="${#fields.hasErrors('workOrderNo')}" th:errors="*{workOrderNo}"></div></div>
+                        <div><label>工单标题</label><input class="input" type="text" th:field="*{title}"/><div class="error-text" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div></div>
+                        <div><label>目标编码</label><input class="input" type="text" th:field="*{targetCode}"/><div class="error-text" th:if="${#fields.hasErrors('targetCode')}" th:errors="*{targetCode}"></div></div>
+                        <div>
+                            <label>优先级</label>
+                            <select th:field="*{priority}">
+                                <option value="">请选择</option>
+                                <option value="高">高</option>
+                                <option value="中">中</option>
+                                <option value="低">低</option>
+                            </select>
+                            <div class="error-text" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></div>
+                        </div>
+                        <div>
+                            <label>工单状态</label>
+                            <select th:field="*{status}">
+                                <option value="">请选择</option>
+                                <option value="待处理">待处理</option>
+                                <option value="处理中">处理中</option>
+                                <option value="已完成">已完成</option>
+                            </select>
+                            <div class="error-text" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+                        </div>
+                        <div><label>责任人</label><input class="input" type="text" th:field="*{assignee}"/><div class="error-text" th:if="${#fields.hasErrors('assignee')}" th:errors="*{assignee}"></div></div>
+                        <div><label>计划时间</label><input class="input" type="datetime-local" th:field="*{planTime}"/><div class="error-text" th:if="${#fields.hasErrors('planTime')}" th:errors="*{planTime}"></div></div>
+                        <div><label>完成时间</label><input class="input" type="datetime-local" th:field="*{finishTime}"/><div class="error-text" th:if="${#fields.hasErrors('finishTime')}" th:errors="*{finishTime}"></div></div>
+                        <div class="full"><label>工单描述</label><textarea class="input" rows="4" th:field="*{description}" placeholder="说明任务目的、执行内容和处理要求"></textarea></div>
+                    </div>
+                    <div class="toolbar" style="margin-top: 20px;">
+                        <div class="toolbar-left">
+                            <button class="btn btn-primary" type="submit">保存信息</button>
+                            <a class="btn btn-ghost" th:href="@{/workorders}">返回列表</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>页面展示建议</h2>
+                    <p>用于维护巡检、维修与运维协同流程。</p>
+                </div>
+                <ul class="aside-list">
+                    <li><strong>任务协同</strong><span>工单编号、责任人、时间和状态可以构成完整任务链路。</span></li>
+                    <li><strong>流程闭环</strong><span>通过待处理、处理中、已完成三个阶段展示执行流程。</span></li>
+                    <li><strong>工程扩展</strong><span>后续可增加附件上传、工单评价、自动派单等功能。</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

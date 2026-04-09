@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>错误提示</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell(${errorTitle}, 'dashboard', ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Error</div>
+            <h2 th:text="${errorTitle}">发生错误</h2>
+            <p>页面访问出现异常，请返回首页继续操作，或根据提示检查输入内容是否完整。</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">错误信息</h3>
+                    <div class="card-subtitle" th:text="${errorMessage}">错误详情</div>
+                </div>
+            </div>
+            <a class="btn btn-primary" th:href="@{/}">返回首页</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

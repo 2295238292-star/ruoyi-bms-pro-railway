@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>登录 - BMS Matrix</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+</head>
+<body class="login-page">
+<div class="login-shell login-shell-premium login-shell-quantum">
+    <div class="login-visual premium-visual quantum-visual">
+        <div class="login-badge">BMS MATRIX</div>
+        <h1>电池监测与控制平台</h1>
+        <p>统一查看台账、运行状态、告警、记录与工单，并联动 8 组电池实时监测大屏。</p>
+        <div class="login-battery-stage login-battery-stage-quantum">
+            <div class="login-stage-grid"></div>
+            <div class="login-stage-glow"></div>
+            <div class="login-stage-ring ring-a"></div>
+            <div class="login-stage-ring ring-b"></div>
+            <div class="login-battery-pack login-battery-pack-main">
+                <div class="login-pack-shadow"></div>
+                <div class="login-pack-top"></div>
+                <div class="login-pack-side"></div>
+                <div class="login-pack-front">
+                    <div class="login-pack-circuit"></div>
+                    <div class="login-pack-ribs"></div>
+                    <div class="login-pack-cells"><span></span><span></span><span></span><span></span></div>
+                    <div class="login-pack-core"></div>
+                    <div class="login-pack-hud"><small>BAT LIVE</small><b>98%</b></div>
+                </div>
+                <div class="login-pack-cap"></div>
+            </div>
+            <div class="login-battery-pack login-battery-pack-back pack-back-left">
+                <div class="login-pack-top"></div>
+                <div class="login-pack-side"></div>
+                <div class="login-pack-front"><div class="login-pack-cells"><span></span><span></span><span></span><span></span></div></div>
+                <div class="login-pack-cap"></div>
+            </div>
+            <div class="login-battery-pack login-battery-pack-back pack-back-right">
+                <div class="login-pack-top"></div>
+                <div class="login-pack-side"></div>
+                <div class="login-pack-front"><div class="login-pack-cells"><span></span><span></span><span></span><span></span></div></div>
+                <div class="login-pack-cap"></div>
+            </div>
+            <div class="login-float-card card-1"><strong>92.4%</strong><span>SOC</span></div>
+            <div class="login-float-card card-2"><strong>97.6%</strong><span>SOH</span></div>
+            <div class="login-float-card card-3"><strong>29.4℃</strong><span>温度</span></div>
+        </div>
+        <div class="login-visual-tags"><span>3D PACK</span><span>LIVE BATTERY</span><span>THERMAL VIEW</span></div>
+        <div class="login-feature-grid login-feature-grid-quantum">
+            <div class="login-feature-card"><strong>实时监测</strong><span>SOC / SOH / 电压 / 电流 / 温度</span></div>
+            <div class="login-feature-card"><strong>驾驶舱大屏</strong><span>8 组电池切换与轮播</span></div>
+            <div class="login-feature-card"><strong>告警联动</strong><span>分级告警、闭环处理、来源追踪</span></div>
+            <div class="login-feature-card"><strong>运维协同</strong><span>台账、工单、记录一体化联动</span></div>
+        </div>
+    </div>
+
+    <div class="login-card premium-card premium-card-quantum">
+        <h1 class="login-title">欢迎登录</h1>
+        <div class="login-sub">登录后进入平台首页或实时监测大屏。</div>
+        <div class="alert-box" th:if="${param.error}">用户名或密码错误，请重新输入。</div>
+        <form th:action="@{/login}" method="post">
+            <div class="login-field"><label>用户名</label><input class="input" type="text" name="username" placeholder="请输入用户名" value="admin"/></div>
+            <div class="login-field"><label>密码</label><input class="input" type="password" name="password" placeholder="请输入密码" value="admin123"/></div>
+            <div class="login-actions"><button class="btn btn-primary login-submit" type="submit">进入系统</button></div>
+        </form>
+        <div class="login-mini-grid login-mini-grid-quantum">
+            <div class="login-mini-item"><strong>admin</strong><span>默认账号</span></div>
+            <div class="login-mini-item"><strong>8 组</strong><span>在线电池</span></div>
+            <div class="login-mini-item"><strong>实时</strong><span>大屏监测</span></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

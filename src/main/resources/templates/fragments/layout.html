@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="shell(title, activeMenu, content)">
+    <div class="wrapper aether-shell">
+        <aside class="sidebar sidebar-quantum">
+            <div class="brand-panel brand-panel-quantum">
+                <div class="brand-wrap">
+                    <div class="brand-logo brand-logo-battery quantum-logo">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div>
+                        <div class="brand-title">BMS Matrix</div>
+                        <div class="brand-sub brand-sub-title">电池监测与运营平台</div>
+                    </div>
+                </div>
+                <div class="brand-sub brand-copy-short">
+                    8 组电池在线监测 · 驾驶舱大屏 · 台账 · 告警 · 工单
+                </div>
+                <div class="brand-badges brand-badges-tight">
+                    <span class="sidebar-badge">在线监测</span>
+                    <span class="sidebar-badge">SOC / SOH</span>
+                    <span class="sidebar-badge">驾驶舱</span>
+                </div>
+                <div class="brand-tech-grid"></div>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-title">总览</div>
+                <a class="nav-link" th:classappend="${activeMenu=='dashboard'} ? ' active'" th:href="@{/}">
+                    <span class="nav-icon">⌂</span>
+                    <span>
+                        平台首页
+                        <small>系统概况与核心指标</small>
+                    </span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu=='screen'} ? ' active'" th:href="@{/screen}">
+                    <span class="nav-icon">▣</span>
+                    <span>
+                        实时监测大屏
+                        <small>8 组电池在线切换</small>
+                    </span>
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-title">业务模块</div>
+                <a class="nav-link" th:classappend="${activeMenu=='batteries'} ? ' active'" th:href="@{/batteries}">
+                    <span class="nav-icon">电</span>
+                    <span>
+                        电池台账
+                        <small>单体档案与健康参数</small>
+                    </span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu=='packs'} ? ' active'" th:href="@{/packs}">
+                    <span class="nav-icon">包</span>
+                    <span>
+                        电池包监控
+                        <small>运行状态与站点视图</small>
+                    </span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu=='alerts'} ? ' active'" th:href="@{/alerts}">
+                    <span class="nav-icon">警</span>
+                    <span>
+                        告警中心
+                        <small>分级告警与联动处理</small>
+                    </span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu=='records'} ? ' active'" th:href="@{/records}">
+                    <span class="nav-icon">录</span>
+                    <span>
+                        充放电记录
+                        <small>过程数据与趋势留痕</small>
+                    </span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu=='workorders'} ? ' active'" th:href="@{/workorders}">
+                    <span class="nav-icon">单</span>
+                    <span>
+                        运维工单
+                        <small>巡检维护闭环协同</small>
+                    </span>
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-title">专题视图</div>
+                <a class="nav-link" href="/screen#core-visual">
+                    <span class="nav-icon">芯</span>
+                    <span>
+                        电池三维视图
+                        <small>核心电池包与状态层</small>
+                    </span>
+                </a>
+                <a class="nav-link" href="/screen#trend-panel">
+                    <span class="nav-icon">势</span>
+                    <span>
+                        趋势分析视图
+                        <small>折线趋势与波动观察</small>
+                    </span>
+                </a>
+                <a class="nav-link" href="/screen#radar-panel">
+                    <span class="nav-icon">雷</span>
+                    <span>
+                        综合评估雷达
+                        <small>六维评估与健康画像</small>
+                    </span>
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-title">数据接口</div>
+                <a class="nav-link" th:href="@{/api/batteries}" target="_blank">
+                    <span class="nav-icon">A</span>
+                    <span>
+                        电池数据接口
+                        <small>/api/batteries</small>
+                    </span>
+                </a>
+                <a class="nav-link" th:href="@{/api/packs}" target="_blank">
+                    <span class="nav-icon">P</span>
+                    <span>
+                        电池包接口
+                        <small>/api/packs</small>
+                    </span>
+                </a>
+                <a class="nav-link" th:href="@{/api/alerts}" target="_blank">
+                    <span class="nav-icon">L</span>
+                    <span>
+                        告警数据接口
+                        <small>/api/alerts</small>
+                    </span>
+                </a>
+            </div>
+
+            <div class="sidebar-status-panel">
+                <div class="status-panel-head">在线监测摘要</div>
+                <div class="sidebar-status-grid">
+                    <div class="sidebar-status-item"><label>在线电池</label><strong>8 组</strong></div>
+                    <div class="sidebar-status-item"><label>平均 SOC</label><strong>83.8%</strong></div>
+                    <div class="sidebar-status-item"><label>最高温</label><strong>31.2℃</strong></div>
+                    <div class="sidebar-status-item"><label>压差上限</label><strong>18mV</strong></div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer sidebar-footer-compact">
+                实时监测 · 趋势分析 · 异常追踪 · 评估画像
+            </div>
+        </aside>
+
+        <main class="main main-quantum">
+            <div class="topbar topbar-quantum">
+                <div class="topbar-left">
+                    <h1 th:text="${title}">页面标题</h1>
+                    <div class="topbar-sub">统一展示电池运行状态、关键指标与业务模块。</div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-chips">
+                        <span class="sidebar-badge">8 组在线</span>
+                        <span class="sidebar-badge">实时监测</span>
+                    </div>
+                    <div class="user-pill">
+                        <span class="user-avatar">A</span>
+                        <span>admin</span>
+                    </div>
+                    <form th:action="@{/logout}" method="post">
+                        <button class="btn btn-secondary" type="submit">退出登录</button>
+                    </form>
+                </div>
+            </div>
+            <div class="content" th:replace="${content}"></div>
+        </main>
+    </div>
+</div>
+    <script th:src="@{/js/bms.js}"></script>
+</body>
+</html>

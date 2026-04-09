@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>电池包监控</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell(${pageTitle}, ${activeMenu}, ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Pack Monitor Form</div>
+            <h2 th:text="${pageTitle}">电池包监控维护</h2>
+            <p>用于录入电池包站点、位置、运行状态以及关键监控参数，是系统展示感最强的业务页面之一。</p>
+        </div>
+
+        <div class="form-shell">
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>填写电池包信息</h2>
+                    <p>维护电池包基础信息、站点配置与运行状态参数。</p>
+                </div>
+                <form th:object="${pack}" method="post">
+                    <div class="form-grid">
+                        <div><label>电池包编码</label><input class="input" type="text" th:field="*{packCode}"/><div class="error-text" th:if="${#fields.hasErrors('packCode')}" th:errors="*{packCode}"></div></div>
+                        <div><label>站点名称</label><input class="input" type="text" th:field="*{stationName}"/><div class="error-text" th:if="${#fields.hasErrors('stationName')}" th:errors="*{stationName}"></div></div>
+                        <div><label>安装位置</label><input class="input" type="text" th:field="*{location}"/><div class="error-text" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></div></div>
+                        <div><label>电池数量</label><input class="input" type="number" th:field="*{batteryCount}"/><div class="error-text" th:if="${#fields.hasErrors('batteryCount')}" th:errors="*{batteryCount}"></div></div>
+                        <div><label>电池包电压(V)</label><input class="input" type="number" step="0.01" th:field="*{packVoltage}"/><div class="error-text" th:if="${#fields.hasErrors('packVoltage')}" th:errors="*{packVoltage}"></div></div>
+                        <div><label>电池包电流(A)</label><input class="input" type="number" step="0.01" th:field="*{packCurrent}"/><div class="error-text" th:if="${#fields.hasErrors('packCurrent')}" th:errors="*{packCurrent}"></div></div>
+                        <div><label>温度(℃)</label><input class="input" type="number" step="0.01" th:field="*{temperature}"/><div class="error-text" th:if="${#fields.hasErrors('temperature')}" th:errors="*{temperature}"></div></div>
+                        <div><label>SOC(%)</label><input class="input" type="number" step="0.01" th:field="*{soc}"/><div class="error-text" th:if="${#fields.hasErrors('soc')}" th:errors="*{soc}"></div></div>
+                        <div><label>SOH(%)</label><input class="input" type="number" step="0.01" th:field="*{soh}"/><div class="error-text" th:if="${#fields.hasErrors('soh')}" th:errors="*{soh}"></div></div>
+                        <div>
+                            <label>运行状态</label>
+                            <select th:field="*{runStatus}">
+                                <option value="">请选择</option>
+                                <option value="运行中">运行中</option>
+                                <option value="待机">待机</option>
+                                <option value="放电">放电</option>
+                                <option value="充电">充电</option>
+                            </select>
+                            <div class="error-text" th:if="${#fields.hasErrors('runStatus')}" th:errors="*{runStatus}"></div>
+                        </div>
+                        <div><label>最后同步时间</label><input class="input" type="datetime-local" th:field="*{lastSyncTime}"/><div class="error-text" th:if="${#fields.hasErrors('lastSyncTime')}" th:errors="*{lastSyncTime}"></div></div>
+                    </div>
+                    <div class="toolbar" style="margin-top: 20px;">
+                        <div class="toolbar-left">
+                            <button class="btn btn-primary" type="submit">保存信息</button>
+                            <a class="btn btn-ghost" th:href="@{/packs}">返回列表</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <div class="form-head">
+                    <h2>页面展示建议</h2>
+                    <p>用于配置监控对象与关键状态参数。</p>
+                </div>
+                <ul class="aside-list">
+                    <li><strong>站点维度</strong><span>可说明系统能够按站点、位置管理多个电池包对象。</span></li>
+                    <li><strong>运行维度</strong><span>可展示电压、电流、温度、SOC、SOH 等运行关键参数。</span></li>
+                    <li><strong>扩展维度</strong><span>后续可以继续接实时曲线、异常趋势和能量统计模块。</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>电池包监控</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+    <script th:src="@{/js/bms.js}"></script>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell('电池包监控', ${activeMenu}, ~{::section})}">
+    <section class="page-shell">
+        <div class="page-hero">
+            <div class="hero-label">Battery Pack Monitor</div>
+            <h2>电池包监控中心</h2>
+            <p>用于展示电池包站点、安装位置、电压、电流、温度、SOC、SOH 与运行状态，突出系统的监测和展示能力。</p>
+            <div class="hero-meta">
+                <div class="hero-stat"><strong th:text="${#lists.size(items)}">0</strong><span>监控对象</span></div>
+                <div class="hero-stat"><strong>实时</strong><span>适合展示运行态页面</span></div>
+            </div>
+        </div>
+
+        <div class="card table-card">
+            <div class="section-header">
+                <div>
+                    <h3 class="section-title">电池包列表</h3>
+                    <div class="section-subtitle">统一展示电池包状态、站点信息与关键运行指标。</div>
+                </div>
+                <div class="section-actions">
+                    <a class="btn btn-primary" th:href="@{/packs/create}">新增电池包</a>
+                </div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom: 16px;">
+                <div class="toolbar-left">
+                    <span class="chip chip-light">站点维度展示</span>
+                    <span class="chip chip-light">在线状态一览</span>
+                </div>
+                <form class="search-form toolbar-right" method="get">
+                    <div class="search-box">
+                        <input class="input" type="text" name="keyword" th:value="${keyword}" placeholder="输入电池包编码 / 站点 / 位置"/>
+                    </div>
+                    <button class="btn" type="submit">查询</button>
+                    <a class="btn btn-ghost" th:href="@{/packs}">重置</a>
+                </form>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>电池包编码</th>
+                        <th>站点</th>
+                        <th>位置</th>
+                        <th>数量</th>
+                        <th>电压(V)</th>
+                        <th>电流(A)</th>
+                        <th>温度(℃)</th>
+                        <th>运行状态</th>
+                        <th style="width: 180px;">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${items}">
+                        <td class="code" th:text="${item.packCode}"></td>
+                        <td th:text="${item.stationName}"></td>
+                        <td th:text="${item.location}"></td>
+                        <td th:text="${item.batteryCount}"></td>
+                        <td th:text="${item.packVoltage}"></td>
+                        <td th:text="${item.packCurrent}"></td>
+                        <td th:text="${item.temperature}"></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${item.runStatus == '运行中'} ? ' badge-green' : (${item.runStatus == '放电'} ? ' badge-yellow' : ' badge-blue')"
+                                  th:text="${item.runStatus}">运行中</span>
+                        </td>
+                        <td>
+                            <div class="actions-inline">
+                                <a class="btn" th:href="@{/packs/edit/{id}(id=${item.id})}">编辑</a>
+                                <form th:id="'delete-form-' + ${item.id}" th:action="@{/packs/delete/{id}(id=${item.id})}" method="post" style="display:inline;">
+                                    <button class="btn btn-danger" type="button" th:onclick="|confirmDelete('delete-form-${item.id}')|">删除</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(items)}">
+                        <td colspan="99"><div class="empty-state">暂无数据，请先新增电池包监控对象。</div></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>平台首页</title>
+    <link rel="stylesheet" th:href="@{/css/bms.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: shell('平台首页', ${activeMenu}, ~{::section})}">
+    <section class="page-shell quantum-home">
+        <div class="hero-neo hero-aether hero-command">
+            <div class="hero-copy hero-copy-quantum">
+                <span class="eyebrow">实时总览</span>
+                <h2>电池智控总览</h2>
+                <p>统一查看在线电池、电池包、告警、工单与趋势数据，首页与驾驶舱大屏风格一致，便于快速定位运行状态与异常对象。</p>
+                <div class="hero-pills">
+                    <span class="chip">8 组在线电池</span>
+                    <span class="chip chip-light">SOC / SOH / 电压 / 温度 / 均衡</span>
+                </div>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" th:href="@{/screen}">进入实时大屏</a>
+                    <a class="btn btn-ghost" th:href="@{/batteries}">查看电池台账</a>
+                </div>
+                <div class="hero-stat-strip">
+                    <div class="hero-stat-card"><label>在线电池包</label><strong th:text="${dashboard.packCount}">0</strong></div>
+                    <div class="hero-stat-card"><label>高优先告警</label><strong th:text="${dashboard.unhandledAlertCount}">0</strong></div>
+                    <div class="hero-stat-card"><label>待处理工单</label><strong th:text="${dashboard.pendingOrderCount}">0</strong></div>
+                </div>
+            </div>
+            <div class="hero-battery-cluster hero-battery-cluster-quantum" id="homeClusterStage">
+                <div class="cluster-backdrop"></div>
+                <div class="cluster-grid-lines"></div>
+                <div class="cluster-energy-track"></div>
+                <div class="cluster-orbit-line orbit-a"></div>
+                <div class="cluster-orbit-line orbit-b"></div>
+                <div class="cluster-orbit-line orbit-c"></div>
+                <div class="cluster-pack pack-left"></div>
+                <div class="cluster-pack pack-right"></div>
+                <div class="cluster-pack pack-main">
+                    <div class="cluster-pack-glow"></div>
+                    <div class="cluster-pack-cells"><span></span><span></span><span></span><span></span></div>
+                    <div class="cluster-pack-ribs"></div>
+                    <div class="cluster-pack-hud"><i></i><i></i><i></i></div>
+                    <div class="pack-micro-chip"></div>
+                </div>
+                <div class="cluster-badge badge-a">在线电池包</div>
+                <div class="cluster-badge badge-b">健康等级 A</div>
+                <div class="cluster-side-data left">
+                    <div><span>荷电状态</span><strong>92.4%</strong></div>
+                    <div><span>健康状态</span><strong>97.6%</strong></div>
+                </div>
+                <div class="cluster-side-data right">
+                    <div><span>总压</span><strong>51.8V</strong></div>
+                    <div><span>温度</span><strong>29.4℃</strong></div>
+                </div>
+                <div class="cluster-mini-panel mini-a"><label>总流</label><strong>8.5A</strong><span>稳定输出</span></div>
+                <div class="cluster-mini-panel mini-b"><label>热管理</label><strong>29.4℃</strong><span>冷却正常</span></div>
+                <div class="cluster-mini-panel mini-c"><label>均衡度</label><strong>88%</strong><span>一致性修正</span></div>
+            </div>
+        </div>
+
+        <div class="metric-grid metric-grid-home metric-grid-command">
+            <div class="metric-card dark-card"><div class="metric-title">电池档案</div><div class="metric-value" th:text="${dashboard.batteryCount}">0</div><div class="metric-foot">基础资产数量</div></div>
+            <div class="metric-card dark-card"><div class="metric-title">在线电池包</div><div class="metric-value" th:text="${dashboard.packCount}">0</div><div class="metric-foot">当前监测对象</div></div>
+            <div class="metric-card dark-card"><div class="metric-title">未处理告警</div><div class="metric-value" th:text="${dashboard.unhandledAlertCount}">0</div><div class="metric-foot">需要联动处理</div></div>
+            <div class="metric-card dark-card"><div class="metric-title">充放电记录</div><div class="metric-value" th:text="${dashboard.recordCount}">0</div><div class="metric-foot">历史过程数据</div></div>
+            <div class="metric-card dark-card"><div class="metric-title">待处理工单</div><div class="metric-value" th:text="${dashboard.pendingOrderCount}">0</div><div class="metric-foot">运维任务跟踪</div></div>
+        </div>
+
+        <div class="command-quick-grid">
+            <div class="quick-module-card"><span class="quick-kicker">模块分区</span><strong>电芯热视图</strong><p>查看电芯温差、热区分布和冷却状态。</p></div>
+            <div class="quick-module-card"><span class="quick-kicker">Pack 分析</span><strong>簇级拓扑</strong><p>聚焦电池簇、Pack 编组和实时链路。</p></div>
+            <div class="quick-module-card"><span class="quick-kicker">专业诊断</span><strong>异常链路</strong><p>从告警、压差到均衡状态的闭环追踪。</p></div>
+            <div class="quick-module-card"><span class="quick-kicker">寿命评估</span><strong>健康画像</strong><p>结合 SOC / SOH / 温度 / 压差做综合研判。</p></div>
+        </div>
+
+        <div class="home-grid command-grid">
+            <div class="card dark-surface health-card-large command-card">
+                <div class="section-header compact">
+                    <div>
+                        <h3 class="section-title">系统健康总览</h3>
+                        <div class="section-subtitle">快速查看当前系统健康状态与趋势指示。</div>
+                    </div>
+                    <a class="btn btn-primary" th:href="@{/screen}">进入实时大屏</a>
+                </div>
+                <div class="kpi-split kpi-split-command">
+                    <div class="gauge-stack">
+                        <div class="gauge-block tech-gauge-block">
+                            <div class="gauge gauge-soc tech-gauge"><span th:text="${dashboard.avgSoc + '%'}">0%</span></div>
+                            <div class="gauge-label">平均 SOC</div>
+                        </div>
+                        <div class="gauge-block tech-gauge-block">
+                            <div class="gauge gauge-soh tech-gauge"><span th:text="${dashboard.avgSoh + '%'}">0%</span></div>
+                            <div class="gauge-label">平均 SOH</div>
+                        </div>
+                    </div>
+                    <div class="command-trend-card">
+                        <div class="mini-trend-head"><span>趋势状态</span><strong>稳定运行</strong></div>
+                        <svg viewBox="0 0 360 180" class="mini-trend-svg">
+                            <defs>
+                                <linearGradient id="homeAreaA" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#42f4ff" stop-opacity="0.45"/><stop offset="100%" stop-color="#42f4ff" stop-opacity="0.02"/></linearGradient>
+                                <linearGradient id="homeAreaB" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#776bff" stop-opacity="0.35"/><stop offset="100%" stop-color="#776bff" stop-opacity="0.02"/></linearGradient>
+                            </defs>
+                            <g class="mini-grid">
+                                <line x1="20" y1="25" x2="340" y2="25"/>
+                                <line x1="20" y1="75" x2="340" y2="75"/>
+                                <line x1="20" y1="125" x2="340" y2="125"/>
+                            </g>
+                            <path d="M20,128 L60,110 L100,116 L140,78 L180,86 L220,62 L260,92 L300,68 L340,72 L340,160 L20,160 Z" fill="url(#homeAreaA)"></path>
+                            <path d="M20,138 L60,132 L100,84 L140,112 L180,96 L220,70 L260,120 L300,86 L340,58 L340,160 L20,160 Z" fill="url(#homeAreaB)"></path>
+                            <polyline points="20,128 60,110 100,116 140,78 180,86 220,62 260,92 300,68 340,72" fill="none" stroke="#42f4ff" stroke-width="4"></polyline>
+                            <polyline points="20,138 60,132 100,84 140,112 180,96 220,70 260,120 300,86 340,58" fill="none" stroke="#776bff" stroke-width="4"></polyline>
+                        </svg>
+                        <div class="command-status-legend">
+                            <div class="legend-item"><span class="legend-dot green"></span>在线稳定</div>
+                            <div class="legend-item"><span class="legend-dot blue"></span>趋势联动</div>
+                            <div class="legend-item"><span class="legend-dot yellow"></span>异常追踪</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card dark-surface command-card">
+                <div class="section-header compact">
+                    <div>
+                        <h3 class="section-title">功能模块</h3>
+                        <div class="section-subtitle">围绕监测、告警、记录与管理。</div>
+                    </div>
+                </div>
+                <div class="capability-grid capability-grid-command">
+                    <div class="cap-item command-cap-item"><strong>台账</strong><span>电池档案、厂家型号、容量参数</span><i></i></div>
+                    <div class="cap-item command-cap-item"><strong>监测</strong><span>SOC、SOH、电压、电流、温度</span><i></i></div>
+                    <div class="cap-item command-cap-item"><strong>告警</strong><span>分级规则、处理状态、来源追踪</span><i></i></div>
+                    <div class="cap-item command-cap-item"><strong>记录</strong><span>充放电实验与运行历史</span><i></i></div>
+                    <div class="cap-item command-cap-item"><strong>工单</strong><span>巡检、维修、闭环协同</span><i></i></div>
+                    <div class="cap-item command-cap-item"><strong>接口</strong><span>便于接入实时设备数据</span><i></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-grid two-col command-tables">
+            <div class="card table-card dark-surface command-card">
+                <div class="section-header compact"><div><h3 class="section-title">最近告警</h3><div class="section-subtitle">按等级与处理状态展示。</div></div></div>
+                <div class="table-wrap"><table class="table table-dark"><thead><tr><th>告警编码</th><th>等级</th><th>类型</th><th>来源</th><th>状态</th></tr></thead><tbody><tr th:each="item : ${dashboard.latestAlerts}"><td class="code" th:text="${item.alertCode}"></td><td><span class="badge" th:classappend="${item.alertLevel == '高'} ? ' badge-red' : (${item.alertLevel == '中'} ? ' badge-yellow' : ' badge-blue')" th:text="${item.alertLevel}"></span></td><td th:text="${item.alertType}"></td><td th:text="${item.sourceCode}"></td><td><span class="badge" th:classappend="${item.handled} ? ' badge-green' : ' badge-gray'" th:text="${item.handled} ? '已处理' : '未处理'"></span></td></tr></tbody></table></div>
+            </div>
+            <div class="card table-card dark-surface command-card">
+                <div class="section-header compact"><div><h3 class="section-title">最近工单</h3><div class="section-subtitle">展示运维执行状态。</div></div></div>
+                <div class="table-wrap"><table class="table table-dark"><thead><tr><th>工单编号</th><th>标题</th><th>优先级</th><th>状态</th></tr></thead><tbody><tr th:each="item : ${dashboard.latestWorkOrders}"><td class="code" th:text="${item.workOrderNo}"></td><td th:text="${item.title}"></td><td><span class="badge" th:classappend="${item.priority == '高'} ? ' badge-red' : (${item.priority == '中'} ? ' badge-yellow' : ' badge-blue')" th:text="${item.priority}"></span></td><td><span class="badge" th:classappend="${item.status == '已完成'} ? ' badge-green' : (${item.status == '处理中'} ? ' badge-purple' : ' badge-gray')" th:text="${item.status}"></span></td></tr></tbody></table></div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
